@@ -7,6 +7,6 @@ año: 2026
 categoria: evento
 video: { plataforma: youtube, id: "psz2vdsLtDw" }
 poster: "https://i.ytimg.com/vi/psz2vdsLtDw/maxresdefault.jpg"
-destacado: false
+destacado: true
 publicado: true
 ---

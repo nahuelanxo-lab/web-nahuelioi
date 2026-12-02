@@ -8,6 +8,6 @@ video: { plataforma: youtube, id: "sy1O4kj3lc8" }
 poster: "https://i.ytimg.com/vi/sy1O4kj3lc8/maxresdefault.jpg"
 orden: 16
 publicado: true
-destacado: true
+destacado: false
 origen: "https://nahuelioi.com/portfolio/cruas-no-vitruvia-as-minas-as"
 ---
