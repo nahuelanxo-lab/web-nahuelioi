@@ -1,5 +1,5 @@
 ---
-titulo: "Jornada de nuevos valores en Tudela"
+titulo: "Resumen video para Enhol"
 cliente: "Enhol"
 productora: "Fish and Rock"
 rol: ["Operador de cámara", "Edición"]
