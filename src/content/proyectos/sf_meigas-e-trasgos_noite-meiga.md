@@ -1,13 +1,13 @@
 ---
 titulo: "Noite Meiga"
-cliente: "Meigas e Trasgos"
-rol: []
+cliente: "Asociación Noite Meiga"
+rol: ["Director de Fotografía"]
 categoria: videoclip
 video: { plataforma: youtube, id: "7yOZq7tMf_0" }
 poster: "https://i.ytimg.com/vi/7yOZq7tMf_0/maxresdefault.jpg"
 orden: 15
 publicado: true
+año: 2025
 destacado: true
-pendiente: "Falta rol y año."
 origen: "https://nahuelioi.com/portfolio/noite-meiga"
 ---
