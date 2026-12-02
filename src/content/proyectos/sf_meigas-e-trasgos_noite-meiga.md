@@ -9,5 +9,6 @@ orden: 15
 publicado: true
 año: 2025
 destacado: true
+preview: "/media/previews/noite-meiga.mp4"
 origen: "https://nahuelioi.com/portfolio/noite-meiga"
 ---
