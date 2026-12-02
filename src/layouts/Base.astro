@@ -22,6 +22,19 @@ const activo = (h: string) => (path.startsWith(h) ? 'activo' : undefined);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {image && <meta property="og:image" content={image} />}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Nahuel Lioi',
+      jobTitle: 'Director de fotografía y operador de cámara',
+      description,
+      url: 'https://nahuelioi.com/',
+      telephone: '+34653117364',
+      email: 'nahuelanxo@gmail.com',
+      address: { '@type': 'PostalAddress', addressLocality: 'Vigo', addressRegion: 'Galicia', addressCountry: 'ES' },
+      areaServed: 'Galicia',
+      knowsAbout: ['Dirección de fotografía', 'Publicidad', 'Videoclips', 'Fotografía', 'Cámara'],
+    })} />
   </head>
   <body>
     <header class="cabecera">

@@ -22,7 +22,7 @@ const nFoto = (await fotos()).length;
     )}
     <div class="velo"></div>
     <div class="sobre">
-      <p class="lema">Director de fotografía y cámara<br /><span>Publicidad, videoclips y piezas de marca</span></p>
+      <h1 class="lema">Director de fotografía y cámara en Vigo<br /><span>Publicidad, videoclips y piezas de marca</span></h1>
       <nav class="accesos">
         <a href="/video/">Vídeo <sup>{nVideo}</sup></a>
         <a href="/fotografia/">Fotografía <sup>{nFoto}</sup></a>
@@ -32,7 +32,7 @@ const nFoto = (await fotos()).length;
   </section>
 
 <section class="seleccion">
-    <div class="cab"><h1 class="etiqueta">Selección</h1><a class="etiqueta" href="/video/">Todo el vídeo →</a></div>
+    <div class="cab"><h2 class="etiqueta">Selección</h2><a class="etiqueta" href="/video/">Todo el vídeo →</a></div>
     <Lista proyectos={destacados} columnas={3} />
   </section>
 
@@ -56,7 +56,7 @@ const nFoto = (await fotos()).length;
   .accesos sup { font-size: .6em; }
   .seleccion { margin: clamp(3rem, 7vw, 5rem) auto 0; width: min(100%, 980px); }
   .cab { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .9rem; }
-  .cab h1 { margin: 0; font-weight: 450; }
+  .cab h2 { margin: 0; font-weight: 450; }
   .cab a:hover { color: var(--fg); }
   .marcas { margin: 5rem auto 0; width: min(100%, 980px); }
   .marcas p:last-child { font-size: clamp(1rem, 1.8vw, 1.4rem); letter-spacing: -.015em; color: var(--tenue); margin: .6rem 0 0; max-width: 46ch; }
