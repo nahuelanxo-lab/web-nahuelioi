@@ -1,7 +1,7 @@
 ---
-titulo: "Restaurante FAME"
+titulo: "Video creado para Restaurante FAME"
 cliente: "Restaurante FAME"
-rol: ["Realización integral"]
+rol: ["Realizador"]
 año: 2026
 categoria: publicidad
 video: { plataforma: youtube, id: "zr08gCwFj4g" }
