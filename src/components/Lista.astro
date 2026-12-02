@@ -1,5 +1,5 @@
 ---
-import { url, type Proyecto } from '../lib/proyectos';
+import { embedUrl, url, type Proyecto } from '../lib/proyectos';
 interface Props {
   proyectos: Proyecto[];
   grupos?: Record<string, string>;   // categoría → título del grupo (si se agrupa)
@@ -10,6 +10,14 @@ const { proyectos, grupos, filtros = false, columnas = 4 } = Astro.props;
 const bloques = grupos
   ? Object.entries(grupos).map(([c, n]) => ({ c, n, items: proyectos.filter((p) => p.data.categoria === c) })).filter((b) => b.items.length)
   : [{ c: 'todo', n: '', items: proyectos }];
+// Reproducción silenciosa al pasar el ratón (el navegador no permite sonido sin un clic)
+const previa = (p: Proyecto) => {
+  const u = embedUrl(p);
+  if (!u) return;
+  if (p.data.video?.plataforma === 'youtube') return `${u}&mute=1`;
+  if (p.data.video?.plataforma === 'vimeo') return `${u}&muted=1`;
+  return u.replace('autoplay=true', 'autoplay=true&muted=true');
+};
 ---
 {filtros && grupos && (
   <nav class="filtros" aria-label="Filtrar">
@@ -27,7 +35,7 @@ const bloques = grupos
           const img = d.poster ?? d.galeria?.[0];
           return (
             <li>
-              <a href={url(p)}>
+              <a href={url(p)} data-previa={previa(p)}>
                 <span class="mini">
                   {img && <img src={img} alt="" loading="lazy" decoding="async" onerror="this.remove()" />}
                   {d.preview && <video src={d.preview} muted loop playsinline preload="none"></video>}
@@ -57,10 +65,11 @@ const bloques = grupos
   .grupo h2 { margin: 0 0 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--linea); font-weight: 450; }
   ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 1rem; }
   li a { display: flex; flex-direction: column; gap: .2rem; transition: opacity .25s; }
-  .mini { position: relative; display: block; aspect-ratio: 16 / 9; background: #111; overflow: hidden; margin-bottom: .45rem; }
-  .mini img, .mini video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mini { position: relative; display: block; aspect-ratio: 16 / 9; background: #111; overflow: hidden; margin-bottom: .45rem; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+  .mini img, .mini video, .mini iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
   .mini img { filter: grayscale(.3); transition: filter .3s, transform 1s cubic-bezier(.2,.7,.2,1); }
   .mini video { opacity: 0; transition: opacity .3s; }
+  li a:hover .mini { transform: scale(1.07); z-index: 1; }
   li a:hover .mini img { filter: none; transform: scale(1.03); }
   li a:hover .mini video { opacity: 1; }
   .titulo { font-size: .95rem; letter-spacing: -.01em; line-height: 1.25; }
@@ -72,17 +81,38 @@ const bloques = grupos
   .c3 ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   @media (max-width: 1100px) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem .75rem; } .titulo { font-size: .88rem; } }
-  @media (hover: none) { .mini img { filter: none; } .lista:has(a:hover) a:not(:hover) { opacity: 1; } }
+  @media (hover: none) { .mini img { filter: none; } .lista:has(a:hover) a:not(:hover) { opacity: 1; } li a:hover .mini { transform: none; } }
 </style>
 
 <script>
   const lista = document.querySelector<HTMLElement>('[data-lista]');
-  // Clip de vista previa al pasar el ratón (si la ficha tiene `preview`)
   lista?.querySelectorAll<HTMLAnchorElement>('a').forEach((a) => {
+    const mini = a.querySelector<HTMLElement>('.mini');
     const v = a.querySelector('video');
-    if (!v) return;
-    a.addEventListener('mouseenter', () => v.play().catch(() => {}));
-    a.addEventListener('mouseleave', () => v.pause());
+    const previa = a.dataset.previa;
+    let timer: number | undefined;
+    let frame: HTMLIFrameElement | undefined;
+    a.addEventListener('mouseenter', () => {
+      // Clip propio de vista previa, si la ficha tiene `preview`
+      if (v) { v.play().catch(() => {}); return; }
+      // Si no, el vídeo completo en silencio, con un pequeño retraso para evitar falsas entradas
+      if (previa && mini) {
+        timer = window.setTimeout(() => {
+          frame = document.createElement('iframe');
+          frame.src = previa;
+          frame.allow = 'autoplay; encrypted-media; picture-in-picture';
+          frame.tabIndex = -1;
+          frame.setAttribute('aria-hidden', 'true');
+          mini.appendChild(frame);
+        }, 250);
+      }
+    });
+    a.addEventListener('mouseleave', () => {
+      if (v) v.pause();
+      window.clearTimeout(timer);
+      frame?.remove();
+      frame = undefined;
+    });
   });
   // Filtros
   const botones = [...document.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
