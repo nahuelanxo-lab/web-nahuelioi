@@ -8,6 +8,7 @@ video: { plataforma: youtube, id: "2YjQehS945w" }
 poster: "https://i.ytimg.com/vi/2YjQehS945w/maxresdefault.jpg"
 orden: 34
 publicado: true
+destacado: true
 creditos: "Sarria."
 origen: "https://nahuelioi.com/portfolio/noite-meiga-sarria"
 ---
